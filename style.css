@@ -1,0 +1,135 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #071f19, #123c2d, #064e3b);
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    text-align: center;
+    padding: 30px 15px;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+header h1 {
+    font-size: 36px;
+    color: #ffd700;
+    margin-bottom: 12px;
+}
+
+header p {
+    font-size: 17px;
+    color: #f5f5f5;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+.welcome {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 50px 30px;
+    border-radius: 20px;
+    max-width: 650px;
+    width: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.welcome h2 {
+    color: #ffd700;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.welcome p {
+    font-size: 17px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+button {
+    padding: 14px 24px;
+    margin: 10px;
+    border: none;
+    border-radius: 30px;
+    background: #e63946;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ffd700;
+    color: #123c2d;
+    transform: scale(1.05);
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.2);
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 27px;
+    }
+
+    .welcome {
+        padding: 35px 20px;
+    }
+
+    .welcome h2 {
+        font-size: 23px;
+    }
+
+    button {
+        width: 100%;
+        margin: 8px 0;
+    }
+}
+
+#wishName,
+#wishMessage {
+    width: 100%;
+    max-width: 450px;
+    padding: 14px;
+    border-radius: 10px;
+    border: none;
+    font-size: 16px;
+    font-family: Arial, sans-serif;
+}
+
+#wishMessage {
+    min-height: 100px;
+    resize: vertical;
+}
+
+#leaderboardList {
+    margin-top: 25px;
+}
+
+#leaderboardList .wish-card {
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 12px;
+}
