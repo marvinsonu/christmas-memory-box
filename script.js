@@ -241,6 +241,21 @@ function finishQuiz() {
         JSON.stringify(leaderboard)
     );
 
+    window.supabaseClient
+    .from("quiz_scores")
+    .insert([
+        {
+            participant_name: participantName,
+            score: quizScore
+        }
+    ])
+    .then(({ error }) => {
+        if (error) {
+            console.error("Score save error:", error.message);
+            alert("Score not saved online: " + error.message);
+        }
+    });
+
     document.querySelector(".welcome").innerHTML = `
         <h2>🏆 Quiz Completed!</h2>
 
@@ -249,6 +264,10 @@ function finishQuiz() {
         <h1>${quizScore} / 200</h1>
 
         <p>Your Christmas Quiz score ❤️</p>
+
+        <button onclick="openWishes()">
+            ❤️ Share Your Wish
+        </button>
 
         <button onclick="displayLeaderboard()">
             View Leaderboard 🏆
@@ -304,7 +323,7 @@ function displayLeaderboard() {
 
 
 
-function submitWish() {
+async function submitWish() {
     const name = document.getElementById("wishName").value.trim();
     const message = document.getElementById("wishMessage").value.trim();
 
@@ -313,9 +332,25 @@ function submitWish() {
         return;
     }
 
+    const { data, error } = await window.supabaseClient
+        .from("wishes")
+        .insert([
+            {
+                participant_name: name || "Anonymous",
+                wish: message
+            }
+        ])
+        .select();
+
+    if (error) {
+    console.error("Supabase error details:", error.message, error.details, error.hint, error.code);
+    alert("Supabase Error: " + error.message);
+    return;
+}
+
     wishes.push({
-        name: name || "Anonymous",
-        message: message
+        name: data[0].participant_name,
+        message: data[0].wish
     });
 
     localStorage.setItem("christmasWishes", JSON.stringify(wishes));
@@ -324,12 +359,73 @@ function submitWish() {
     document.getElementById("wishMessage").value = "";
 
     displayWishes();
+    displayTreeWishes();
 
-    alert("Your wish has been added! ❤️");
+    alert("Your Christmas wish has been saved! ❤️");
+    window.location.href = "wishes.html";
+}
+
+
+async function loadSharedWishes() {
+    const { data, error } = await window.supabaseClient
+        .from("wishes")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+    if (error) {
+    console.error("Load error details:", error.message, error.details, error.hint, error.code);
+    return;
+}
+    wishes = data.map(row => ({
+        name: row.participant_name || "Anonymous",
+        message: row.wish
+    }));
+
+    localStorage.setItem("christmasWishes", JSON.stringify(wishes));
+
+    displayWishes();
+    displayTreeWishes();
+}
+
+
+// Display Christmas wishes on the homepage tree
+function displayTreeWishes() {
+    const treeOrnaments = document.getElementById("treeOrnaments");
+
+    if (!treeOrnaments) return;
+
+    treeOrnaments.innerHTML = "";
+
+    if (wishes.length === 0) {
+        treeOrnaments.textContent = "Waiting for Christmas wishes...";
+        return;
+    }
+
+    wishes.forEach((wish) => {
+        const ornament = document.createElement("button");
+
+        ornament.className = "wish-ornament";
+
+        const shortWish = wish.message.length > 45
+            ? wish.message.slice(0, 45) + "..."
+            : wish.message;
+
+        ornament.textContent = wish.name + "\n" + shortWish;
+
+        ornament.title = "Read " + wish.name + "'s wish";
+
+        ornament.onclick = () => {
+            alert("❤️ " + wish.name + "\n\n" + wish.message);
+        };
+
+        treeOrnaments.appendChild(ornament);
+    });
 }
 
 function displayWishes() {
     const wishList = document.getElementById("wishList");
+
+    if (!wishList) return;
 
     wishList.innerHTML = "<h3>✨ Christmas Wishes ✨</h3>";
 
@@ -349,3 +445,7 @@ function displayWishes() {
         wishList.appendChild(card);
     });
 }
+
+// Load saved wishes onto the tree when the homepage opens
+displayTreeWishes();
+loadSharedWishes();

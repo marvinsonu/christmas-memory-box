@@ -133,3 +133,198 @@ footer {
     color: white;
     margin-bottom: 12px;
 }
+
+
+/* ============================= */
+/* CHRISTMAS WISH TREE HOMEPAGE  */
+/* ============================= */
+
+main {
+    flex-direction: column;
+    gap: 35px;
+}
+
+.tree-section {
+    width: 100%;
+    max-width: 850px;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+.tree-section h2 {
+    color: #ffd700;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.tree-section p {
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+.wish-tree {
+    position: relative;
+    background: #073b29;
+    min-height: 550px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 20px;
+    background-image:
+        radial-gradient(circle, #a0ffc3 2px, transparent 4px),
+        radial-gradient(circle, #00eeff 2px, transparent 4px),
+        radial-gradient(circle, #fff0b3 2px, transparent 4px);
+    background-size: 55px 65px, 75px 85px, 95px 70px;
+    background-position: 10px 15px, 30px 25px, 45px 10px;
+}
+
+.tree-star {
+    font-size: 55px;
+    z-index: 5;
+    filter: drop-shadow(0 0 15px gold);
+}
+
+.tree-body {
+    width: 380px;
+    max-width: 100%;
+    height: 350px;
+    position: relative;
+}
+
+.branch {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(
+        135deg,
+        #42d66b,
+        #087b36,
+        #034d28
+    );
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    border-radius: 15px;
+    filter: drop-shadow(0 0 5px #18d6ad);
+}
+
+.branch-one {
+    width: 150px;
+    height: 110px;
+    top: 0;
+}
+
+.branch-two {
+    width: 230px;
+    height: 140px;
+    top: 65px;
+}
+
+.branch-three {
+    width: 310px;
+    height: 170px;
+    top: 120px;
+}
+
+.branch-four {
+    width: 380px;
+    height: 190px;
+    top: 170px;
+}
+
+#treeOrnaments {
+    position: absolute;
+    top: 170px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(340px, 95%);
+    min-height: 200px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: center;
+    align-items: center;
+    gap: 8px;
+    z-index: 5;
+}
+
+.wish-ornament {
+    position: relative;
+    width: 85px;
+    min-height: 65px;
+    padding: 8px 6px;
+    margin: 5px;
+    background: linear-gradient(135deg, #ffe6a3, #d99b50);
+    color: #42250e;
+    border: 2px solid #a96b32;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: bold;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px #0008;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.wish-ornament::before {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 10px;
+    background: gold;
+    top: -11px;
+    left: 50%;
+}
+
+.wish-ornament:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 18px gold;
+}
+
+.tree-trunk {
+    width: 65px;
+    height: 95px;
+    background: linear-gradient(135deg, #99552d, #542713);
+    border-radius: 5px;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+}
+
+@media (max-width: 600px) {
+    .tree-section h2 {
+        font-size: 23px;
+    }
+
+    .wish-tree {
+        min-height: 500px;
+        padding: 20px 5px;
+    }
+
+    .tree-body {
+        transform: scale(0.85);
+        transform-origin: top center;
+    }
+
+    #treeOrnaments {
+        top: 145px;
+    }
+
+    .wish-ornament {
+        width: 75px;
+        font-size: 10px;
+    }
+}
+   /* Scroll when there are many wishes */
+#treeOrnaments {
+    max-height: 340px;
+    overflow-y: auto;
+    align-content: flex-start;
+    padding: 15px 5px;
+}
+.tree-section[hidden] {
+    display: none !important;
+}

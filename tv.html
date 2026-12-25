@@ -270,74 +270,93 @@
 
 </main>
 
-    <script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
 
-        function updateTV() {
+<script>
+    async function updateTV() {
+        let leaderboard =
+            JSON.parse(localStorage.getItem("christmasLeaderboard")) || [];
 
-            const leaderboard =
-                JSON.parse(localStorage.getItem("christmasLeaderboard")) || [];
+        let wishes =
+            JSON.parse(localStorage.getItem("christmasWishes")) || [];
 
-            const wishes =
-                JSON.parse(localStorage.getItem("christmasWishes")) || [];
+        if (window.supabaseClient) {
+            const { data: scores, error: scoreError } = await window.supabaseClient
+                .from("quiz_scores")
+                .select("participant_name, score")
+                .order("score", { ascending: false })
+                .order("created_at", { ascending: true })
+                .limit(10);
 
-            const leaderboardBox =
-                document.getElementById("tvLeaderboard");
-
-            const wishesBox =
-                document.getElementById("treeOrnaments");
-
-            leaderboardBox.innerHTML = "";
-            wishesBox.innerHTML = "";
-
-            leaderboard
-                .slice(0, 10)
-                .forEach((player, index) => {
-
-                    const item = document.createElement("div");
-                    item.className = "tv-item";
-
-                    item.textContent =
-                        `${index + 1}. ${player.name} — ${player.score}/200`;
-
-                    leaderboardBox.appendChild(item);
-                });
-
-            wishes.forEach((wish, index) => {
-
-    const ornament = document.createElement("button");
-
-    const colors = ["🔴", "🟡", "🔵", "🟢", "🟣"];
-
-    ornament.className = "wish-ornament";
-     const shortWish = wish.message.length > 45
-    ? wish.message.slice(0, 45) + "..."
-    : wish.message;
-
-ornament.textContent = wish.name + "\n" + shortWish;
-
-    ornament.title = "Read " + wish.name + "'s wish";
-
-    ornament.onclick = () => {
-        alert("❤️ " + wish.name + "\n\n" + wish.message);
-    };
-
-    wishesBox.appendChild(ornament);
-
-});
-            if (leaderboard.length === 0) {
-                leaderboardBox.textContent = "Waiting for players...";
+            if (scoreError) {
+                console.error("TV score error:", scoreError.message);
+            } else {
+                leaderboard = scores.map(row => ({
+                    name: row.participant_name || "Anonymous",
+                    score: row.score
+                }));
             }
 
-            if (wishes.length === 0) {
-                wishesBox.textContent = "Waiting for Christmas wishes...";
+            const { data, error } = await window.supabaseClient
+                .from("wishes")
+                .select("*")
+                .order("created_at", { ascending: false });
+
+            if (error) {
+                console.error("TV load error:", error.message);
+            } else {
+                wishes = data.map(row => ({
+                    name: row.participant_name || "Anonymous",
+                    message: row.wish
+                }));
             }
         }
 
-        updateTV();
+        const leaderboardBox = document.getElementById("tvLeaderboard");
+        const wishesBox = document.getElementById("treeOrnaments");
 
-        setInterval(updateTV, 3000);
+        leaderboardBox.innerHTML = "";
+        wishesBox.innerHTML = "";
 
-    </script>
+        leaderboard.slice(0, 10).forEach((player, index) => {
+            const item = document.createElement("div");
+            item.className = "tv-item";
+            item.textContent =
+                `${index + 1}. ${player.name} — ${player.score}/200`;
+            leaderboardBox.appendChild(item);
+        });
+
+        wishes.forEach((wish) => {
+            const ornament = document.createElement("button");
+            ornament.className = "wish-ornament";
+
+            const shortWish = wish.message.length > 45
+                ? wish.message.slice(0, 45) + "..."
+                : wish.message;
+
+            ornament.textContent = wish.name + "\n" + shortWish;
+            ornament.title = "Read " + wish.name + "'s wish";
+
+            ornament.onclick = () => {
+                alert("❤️ " + wish.name + "\n\n" + wish.message);
+            };
+
+            wishesBox.appendChild(ornament);
+        });
+
+        if (leaderboard.length === 0) {
+            leaderboardBox.textContent = "Waiting for players...";
+        }
+
+        if (wishes.length === 0) {
+            wishesBox.textContent = "Waiting for Christmas wishes...";
+        }
+    }
+
+    updateTV();
+    setInterval(updateTV, 3000);
+</script>
 
 </body>
 </html>
